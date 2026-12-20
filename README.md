@@ -1,7 +1,7 @@
-# nickharder.github.io
+# Nick's extensions
 
 **Nick's picks**, the home page of the browser extensions by Nick Harder, served by GitHub Pages at
-https://nickharder.github.io/.
+https://nickharder.github.io/Nick-s-extensions/.
 
 - `index.html`: one page for all six extensions (Plot Armor, No Sale, Plainlink, Stand-In, Same Size
   and Pen Name): a row of quick links, then one card each with its tagline, a "How I use it" line,
