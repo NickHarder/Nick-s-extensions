@@ -5,4 +5,4 @@ set -eu
 family="$(dirname "$0")/../family"
 cp "$2" "$family/$1.mp4"
 cp "$3" "$family/$1.png"
-ffmpeg -v error -y -ss "${4:-9}" -i "$2" -frames:v 1 -vf scale=960:-2 -quality 80 "$family/$1.webp"
+ffmpeg -nostdin -v error -y -ss "${4:-9}" -i "$2" -frames:v 1 -vf scale=960:-2 -quality 80 "$family/$1.webp"
