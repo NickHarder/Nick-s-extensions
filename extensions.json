@@ -66,7 +66,7 @@
         {
           "id": "not-sent-yet", "name": "Not Sent Yet", "light": "#7a4e0b", "dark": "#f6d67a",
           "tagline": "Type freely. Send when you mean it.",
-          "what": "Keeps what you type in forms from trackers until you press Submit.",
+          "what": "Keeps what you type in forms from known trackers until you press Submit.",
           "where": "On any site."
         },
         {
