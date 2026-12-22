@@ -10,6 +10,13 @@
           "where": "On any site.",
           "privacy": "privacy.html",
           "store": "https://chromewebstore.google.com/detail/plot-armor/lgadnhmifdlafjompobnbaoogfjcjnej"
+        },
+        {
+          "id": "plot-armor-images", "name": "Plot Armor Images", "light": "#1d2a44", "dark": "#e6a54a",
+          "tagline": "Stay unspoiled. Even in memes.",
+          "what": "Reads the text in memes and screenshots, and blurs the ones that spoil what you’re watching.",
+          "where": "An add-on for Plot Armor.",
+          "support": "plot-armor"
         }
       ]
     },
