@@ -83,7 +83,7 @@
         {
           "id": "stand-in", "name": "Stand-In", "light": "#5b2a6e", "dark": "#c9a3e6",
           "tagline": "The question stays. You don’t.",
-          "what": "Swaps your name, age and contact details for stand-ins before a chatbot sees them.",
+          "what": "Swaps your name, age and contact details for stand-ins before your message goes to a chatbot.",
           "where": "On ChatGPT, Claude, Gemini, Copilot and Perplexity."
         },
         {
