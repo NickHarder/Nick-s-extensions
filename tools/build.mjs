@@ -19,12 +19,6 @@ function media(file) {
 }
 
 function picture(ext) {
-  if (ext.sample) {
-    return `<div class="sample">
-            <span class="product">${escapeHtml(ext.sample.product)}</span>
-            <span class="flag">${escapeHtml(ext.sample.flag)}</span>
-          </div>`;
-  }
   return `<video src="${media(`${ext.id}.mp4`)}" poster="${media(`${ext.id}.webp`)}" aria-label="${escapeHtml(ext.name)} in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video>`;
 }
 

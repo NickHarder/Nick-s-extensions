@@ -25,12 +25,8 @@
         {
           "id": "same-size", "name": "Same Size", "light": "#1f5c8a", "dark": "#9cc7ea",
           "tagline": "Same price. Less inside. Now you’ll know.",
-          "what": "Remembers package sizes and tells you when one shrank.",
-          "where": "On Amazon, Walmart and Target.",
-          "sample": {
-            "product": "Honey Oat Cereal, Family Size",
-            "flag": "9% smaller than when you last saw it. 18 oz on Mar 3, 16.3 oz now. Unit price: 27.7¢/oz then, 30.6¢/oz now."
-          }
+          "what": "Remembers the sizes of food and household products you open, and tells you when one shrank.",
+          "where": "On Amazon, Walmart and Target."
         },
         {
           "id": "your-price", "name": "Your Price", "light": "#a1122e", "dark": "#f4a3ae",
