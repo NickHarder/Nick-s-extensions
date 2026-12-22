@@ -67,7 +67,7 @@
         {
           "id": "checkout-snitch", "name": "Checkout Snitch", "light": "#8e1f57", "dark": "#f6a6c9",
           "tagline": "Your receipt is nobody else’s business.",
-          "what": "Shows what your checkout tells ad networks like Meta, TikTok and Google, and stops your browser sending it.",
+          "what": "Shows what your checkout tells trackers like Meta, TikTok and Google, and stops your browser sending it.",
           "where": "On any shop."
         },
         {
