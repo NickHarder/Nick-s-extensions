@@ -8,8 +8,7 @@ https://nickharder.github.io/Nick-s-extensions/.
 - `tools/page.html`: the page around the cards.
 - `node tools/build.mjs`: writes `index.html` from the two. CI runs it with `--check`.
 - `family/`: each extension's 15-second promo video, the video's poster and its icon, added with
-  `tools/add-media.sh <id> <promo-video.mp4> <icon-128.png> [poster second]`. An extension with no
-  video yet has a `sample` in `extensions.json` instead.
+  `tools/add-media.sh <id> <promo-video.mp4> <icon-128.png> [poster second]`.
 
 Each extension's privacy policy, Plot Armor's signed `daily.json` and the "Report a problem" page
 stay where the store listings point, in

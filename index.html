@@ -93,8 +93,15 @@
       .what { margin: 0 0 16px; }
       .where { color: var(--muted); }
       .media { margin-top: auto; position: relative; }
-      video, .sample { aspect-ratio: 16 / 9; border-radius: 12px; height: auto; width: 100%; }
-      video { background: #f5f1e8; border: 1px solid var(--line); display: block; }
+      video {
+        aspect-ratio: 16 / 9;
+        background: #f5f1e8;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        display: block;
+        height: auto;
+        width: 100%;
+      }
       .play {
         background: var(--accent);
         border: 0;
@@ -108,18 +115,6 @@
         position: absolute;
         right: 12px;
       }
-      .sample {
-        align-items: center;
-        background: var(--paper);
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        justify-content: center;
-        padding: 16px;
-        text-align: center;
-      }
-      .product { font-weight: 700; }
-      .flag { background: var(--card); border: 2px solid var(--accent); border-radius: 10px; font-size: 14px; max-width: 360px; padding: 8px 12px; }
       .actions { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; margin-top: 16px; }
       .cta { background: var(--accent); border-radius: 999px; color: var(--on-accent); font-weight: 700; padding: 10px 20px; text-decoration: none; }
       .soon { color: var(--muted); font-weight: 600; }
@@ -184,11 +179,8 @@
         <article id="same-size">
           <div class="name"><img src="family/same-size.png" alt="" width="48" height="48" loading="lazy"><h3>Same Size</h3></div>
           <p class="tagline">Same price. Less inside. Now you’ll know.</p>
-          <p class="what">Remembers package sizes and tells you when one shrank. <span class="where">On Amazon, Walmart and Target.</span></p>
-          <div class="media"><div class="sample">
-            <span class="product">Honey Oat Cereal, Family Size</span>
-            <span class="flag">9% smaller than when you last saw it. 18 oz on Mar 3, 16.3 oz now. Unit price: 27.7¢/oz then, 30.6¢/oz now.</span>
-          </div></div>
+          <p class="what">Remembers the sizes of food and household products you open, and tells you when one shrank. <span class="where">On Amazon, Walmart and Target.</span></p>
+          <div class="media"><video src="family/same-size.mp4" poster="family/same-size.webp" aria-label="Same Size in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
           <div class="actions">
             <span class="soon">Coming soon to Chrome</span>
             <span class="small"><a href="https://nickharder.github.io/plot-armor-site/same-size/privacy.html" aria-label="Same Size privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#same-size" aria-label="Report a problem with Same Size">Report a problem</a></span>
