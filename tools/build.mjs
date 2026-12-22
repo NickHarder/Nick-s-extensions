@@ -34,7 +34,7 @@ function card(ext) {
           <div class="media">${picture(ext)}</div>
           <div class="actions">
             ${install}
-            <span class="small"><a href="${SUPPORT_SITE}${ext.privacy ?? `${ext.id}/privacy.html`}" aria-label="${name} privacy">Privacy</a> <a href="${SUPPORT_SITE}support.html#${ext.id}" aria-label="Report a problem with ${name}">Report a problem</a></span>
+            <span class="small"><a href="${SUPPORT_SITE}${ext.privacy ?? `${ext.id}/privacy.html`}" aria-label="${name} privacy">Privacy</a> <a href="${SUPPORT_SITE}support.html#${ext.support ?? ext.id}" aria-label="Report a problem with ${name}">Report a problem</a></span>
           </div>
         </article>`;
 }
