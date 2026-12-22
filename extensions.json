@@ -32,7 +32,7 @@
           "id": "your-price", "name": "Your Price", "light": "#a1122e", "dark": "#f4a3ae",
           "tagline": "See when a price is about you.",
           "what": "Moves the “set using your personal data” notice out of the small print and next to the price.",
-          "where": "On any site that shows the notice."
+          "where": "On shops that show the notice."
         },
         {
           "id": "not-yours", "name": "Not Yours", "light": "#4a5568", "dark": "#c3ccd9",
@@ -66,7 +66,7 @@
         {
           "id": "not-sent-yet", "name": "Not Sent Yet", "light": "#7a4e0b", "dark": "#f6d67a",
           "tagline": "Type freely. Send when you mean it.",
-          "what": "Keeps what you type in forms from trackers until you press Submit.",
+          "what": "Keeps what you type in forms from known trackers until you press Submit.",
           "where": "On any site."
         },
         {
@@ -83,14 +83,14 @@
         {
           "id": "stand-in", "name": "Stand-In", "light": "#5b2a6e", "dark": "#c9a3e6",
           "tagline": "The question stays. You don’t.",
-          "what": "Swaps your name, age and contact details for stand-ins before a chatbot sees them.",
+          "what": "Swaps your name, age and contact details for stand-ins before your message goes to a chatbot.",
           "where": "On ChatGPT, Claude, Gemini, Copilot and Perplexity."
         },
         {
           "id": "pen-name", "name": "Pen Name", "light": "#0f6273", "dark": "#86d0db",
           "tagline": "Say it. Don’t sign it.",
           "what": "Points out the writing habits that could give you away in an anonymous post, and fixes them.",
-          "where": "On any site, when you ask."
+          "where": "On nearly any site, when you ask. Posts in English."
         }
       ]
     }
