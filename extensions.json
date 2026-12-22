@@ -1,0 +1,102 @@
+{
+  "groups": [
+    {
+      "title": "Shows and films",
+      "extensions": [
+        {
+          "id": "plot-armor", "name": "Plot Armor", "light": "#1d2a44", "dark": "#e6a54a",
+          "tagline": "Stay online. Stay unspoiled.",
+          "what": "Blurs spoilers for the shows and films you choose, before you read them.",
+          "where": "On any site.",
+          "privacy": "privacy.html",
+          "store": "https://chromewebstore.google.com/detail/plot-armor/lgadnhmifdlafjompobnbaoogfjcjnej"
+        }
+      ]
+    },
+    {
+      "title": "Shopping",
+      "extensions": [
+        {
+          "id": "no-sale", "name": "No Sale", "light": "#a33b27", "dark": "#f2b8a0",
+          "tagline": "Judge the price, not the discount.",
+          "what": "Hides “was” prices and % off, so you see only what it costs.",
+          "where": "On Amazon, Walmart, Target, Best Buy, eBay and Etsy."
+        },
+        {
+          "id": "same-size", "name": "Same Size", "light": "#1f5c8a", "dark": "#9cc7ea",
+          "tagline": "Same price. Less inside. Now you’ll know.",
+          "what": "Remembers package sizes and tells you when one shrank.",
+          "where": "On Amazon, Walmart and Target.",
+          "sample": {
+            "product": "Honey Oat Cereal, Family Size",
+            "flag": "9% smaller than when you last saw it. 18 oz on Mar 3, 16.3 oz now. Unit price: 27.7¢/oz then, 30.6¢/oz now."
+          }
+        },
+        {
+          "id": "your-price", "name": "Your Price", "light": "#a1122e", "dark": "#f4a3ae",
+          "tagline": "See when a price is about you.",
+          "what": "Moves the “set using your personal data” notice out of the small print and next to the price.",
+          "where": "On any site that shows the notice."
+        },
+        {
+          "id": "not-yours", "name": "Not Yours", "light": "#4a5568", "dark": "#c3ccd9",
+          "tagline": "Know what Buy means.",
+          "what": "Says so under the Buy button when you’re buying a license, not a copy.",
+          "where": "On Kindle, Steam, PlayStation, Xbox and other digital stores."
+        },
+        {
+          "id": "guest-pass", "name": "Guest Pass", "light": "#4e5d12", "dark": "#c9dc6a",
+          "tagline": "Skip the account. Or see what it takes.",
+          "what": "Finds the guest option on sign-in walls and shows what each “Sign in with” button shares.",
+          "where": "On any site that asks you to sign in."
+        }
+      ]
+    },
+    {
+      "title": "Tracking",
+      "extensions": [
+        {
+          "id": "plainlink", "name": "Plainlink", "light": "#0b6e4f", "dark": "#5fd3a6",
+          "tagline": "Open the link. Leave the tracker.",
+          "what": "Removes tracking from links before they load.",
+          "where": "On any site."
+        },
+        {
+          "id": "checkout-snitch", "name": "Checkout Snitch", "light": "#8e1f57", "dark": "#f6a6c9",
+          "tagline": "Your receipt is nobody else’s business.",
+          "what": "Shows what your checkout tells ad networks like Meta, TikTok and Google, and stops it.",
+          "where": "On any shop."
+        },
+        {
+          "id": "not-sent-yet", "name": "Not Sent Yet", "light": "#7a4e0b", "dark": "#f6d67a",
+          "tagline": "Type freely. Send when you mean it.",
+          "what": "Keeps what you type in forms from trackers until you press Submit.",
+          "where": "On any site."
+        },
+        {
+          "id": "opt-out-receipts", "name": "Opt-Out Receipts", "light": "#3b3d98", "dark": "#b7baf4",
+          "tagline": "Opt out. Get the receipt.",
+          "what": "Tells every site not to sell or share your data, and shows which ones didn’t record it.",
+          "where": "On any site."
+        }
+      ]
+    },
+    {
+      "title": "What you write",
+      "extensions": [
+        {
+          "id": "stand-in", "name": "Stand-In", "light": "#5b2a6e", "dark": "#c9a3e6",
+          "tagline": "The question stays. You don’t.",
+          "what": "Swaps your name, age and contact details for stand-ins before a chatbot sees them.",
+          "where": "On ChatGPT, Claude, Gemini, Copilot and Perplexity."
+        },
+        {
+          "id": "pen-name", "name": "Pen Name", "light": "#0f6273", "dark": "#86d0db",
+          "tagline": "Say it. Don’t sign it.",
+          "what": "Points out the writing habits that could give you away in an anonymous post, and fixes them.",
+          "where": "On any site, when you ask."
+        }
+      ]
+    }
+  ]
+}

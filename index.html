@@ -1,10 +1,15 @@
 <!doctype html>
+<!-- Written by tools/build.mjs from extensions.json and tools/page.html. Edit those, not this. -->
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nick’s picks: the browser extensions Nick Harder uses every day</title>
-    <meta name="description" content="Nick’s picks: six free Chrome extensions, Plot Armor, No Sale, Plainlink, Stand-In, Same Size and Pen Name. Each removes one catch from the web, and nothing leaves your browser.">
+    <title>Nick’s picks: Chrome extensions by Nick Harder</title>
+    <meta name="description" content="Free Chrome extensions by Nick Harder that each take one catch out of the web. No account, and nothing about you leaves your browser.">
+    <meta property="og:title" content="Nick’s picks: the web, minus the catch.">
+    <meta property="og:description" content="Free Chrome extensions by Nick Harder. No account, and nothing about you leaves your browser.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="family/plot-armor.png">
     <style>
       :root {
         --paper: #f5f1e8;
@@ -12,59 +17,37 @@
         --text: #1f2430;
         --muted: #666a76;
         --line: #e4ded1;
-        --plot-armor: #1d2a44;
-        --plainlink: #0b6e4f;
-        --no-sale: #a33b27;
-        --stand-in: #5b2a6e;
-        --same-size: #1f5c8a;
-        --pen-name: #0f6273;
-        color-scheme: light;
+        --accent: #1d2a44;
+        --on-accent: #ffffff;
+        color-scheme: light dark;
       }
+      #plot-armor{--accent:#1d2a44}#no-sale{--accent:#a33b27}#same-size{--accent:#1f5c8a}#your-price{--accent:#a1122e}#not-yours{--accent:#4a5568}#guest-pass{--accent:#4e5d12}#plainlink{--accent:#0b6e4f}#checkout-snitch{--accent:#8e1f57}#not-sent-yet{--accent:#7a4e0b}#opt-out-receipts{--accent:#3b3d98}#stand-in{--accent:#5b2a6e}#pen-name{--accent:#0f6273}
       @media (prefers-color-scheme: dark) {
         :root {
           --paper: #141a28;
           --card: #1c2333;
-          --text: #e9e7e2;
+          --text: #f5f1e8;
           --muted: #a9adb8;
           --line: #2e384d;
-          --plot-armor: #e6a54a;
-          --plainlink: #5fd3a6;
-          --no-sale: #f2b8a0;
-          --stand-in: #c9a3e6;
-          --same-size: #9cc7ea;
-          --pen-name: #86d0db;
-          color-scheme: dark;
+          --accent: #e6a54a;
+          --on-accent: #141a28;
         }
+        #plot-armor{--accent:#e6a54a}#no-sale{--accent:#f2b8a0}#same-size{--accent:#9cc7ea}#your-price{--accent:#f4a3ae}#not-yours{--accent:#c3ccd9}#guest-pass{--accent:#c9dc6a}#plainlink{--accent:#5fd3a6}#checkout-snitch{--accent:#f6a6c9}#not-sent-yet{--accent:#f6d67a}#opt-out-receipts{--accent:#b7baf4}#stand-in{--accent:#c9a3e6}#pen-name{--accent:#86d0db}
       }
       * { box-sizing: border-box; }
+      html { background: var(--paper); scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
       body {
-        background: var(--paper);
         color: var(--text);
         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
         margin: 0 auto;
-        max-width: 960px;
+        max-width: 1000px;
         padding: 48px 20px 56px;
       }
-      header { text-align: center; margin-bottom: 40px; }
-      h1 { font-size: 44px; letter-spacing: -0.02em; margin: 0; }
+      header { text-align: center; }
+      h1 { font-size: 44px; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
       .line { font-size: 22px; font-weight: 600; margin: 8px 0 0; }
       .lead { color: var(--muted); margin: 12px auto 0; max-width: 560px; }
-      .family { display: grid; gap: 24px; grid-template-columns: repeat(2, 1fr); }
-      @media (max-width: 720px) { .family { grid-template-columns: 1fr; } }
-      article {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        display: flex;
-        flex-direction: column;
-        padding: 22px;
-      }
-      .name { align-items: center; display: flex; gap: 14px; }
-      .name img { height: 56px; width: 56px; }
-      h2 { font-size: 24px; margin: 0; }
-      .tagline { font-size: 19px; font-weight: 700; margin: 14px 0 4px; }
-      .what { color: var(--muted); margin: 0 0 12px; }
-      .why { border-left: 3px solid var(--line); font-style: italic; margin: 0 0 16px; padding-left: 12px; }
       .picks { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; list-style: none; margin: 24px 0 0; padding: 0; }
       .picks a {
         align-items: center;
@@ -75,56 +58,75 @@
         display: flex;
         font-weight: 600;
         gap: 8px;
+        min-height: 40px;
         padding: 6px 14px 6px 8px;
         text-decoration: none;
       }
-      .picks img { height: 24px; width: 24px; }
+      .picks a:hover { border-color: var(--muted); }
+      h2 { font-size: 24px; margin: 48px 0 16px; }
+      .cards { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      @media (max-width: 720px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+      article {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        padding: 22px;
+        scroll-margin-top: 16px;
+      }
+      article:target { border-color: var(--accent); }
+      /* A card alone in its row fills it, with its video beside the words. */
+      @media (min-width: 721px) {
+        article:last-child:nth-child(odd) {
+          column-gap: 28px;
+          display: grid;
+          grid-column: 1 / -1;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: auto auto 1fr auto;
+        }
+        article:last-child:nth-child(odd) .media { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+      }
+      .name { align-items: center; display: flex; gap: 12px; }
+      h3 { font-size: 22px; margin: 0; }
+      .tagline { color: var(--accent); font-size: 19px; font-weight: 700; line-height: 1.35; margin: 14px 0 4px; }
+      .what { margin: 0 0 16px; }
+      .where { color: var(--muted); }
+      .media { margin-top: auto; position: relative; }
+      video, .sample { aspect-ratio: 16 / 9; border-radius: 12px; height: auto; width: 100%; }
+      video { background: #f5f1e8; border: 1px solid var(--line); display: block; }
+      .play {
+        background: var(--accent);
+        border: 0;
+        border-radius: 999px;
+        bottom: 12px;
+        color: var(--on-accent);
+        cursor: pointer;
+        font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+        min-height: 40px;
+        padding: 0 16px;
+        position: absolute;
+        right: 12px;
+      }
       .sample {
         align-items: center;
-        aspect-ratio: 16 / 9;
         background: var(--paper);
-        border-radius: 12px;
         display: flex;
         flex-direction: column;
         gap: 10px;
         justify-content: center;
-        padding: 20px;
+        padding: 16px;
         text-align: center;
       }
-      .sample .product { font-weight: 700; }
-      .sample .flag {
-        background: var(--card);
-        border: 2px solid var(--same-size);
-        border-radius: 10px;
-        font-size: 14px;
-        max-width: 360px;
-        padding: 10px 14px;
-      }
-      video { aspect-ratio: 16 / 9; background: #000; border-radius: 12px; width: 100%; }
-      .actions { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
-      .cta {
-        border-radius: 999px;
-        color: #fff;
-        font-weight: 700;
-        padding: 9px 20px;
-        text-decoration: none;
-      }
+      .product { font-weight: 700; }
+      .flag { background: var(--card); border: 2px solid var(--accent); border-radius: 10px; font-size: 14px; max-width: 360px; padding: 8px 12px; }
+      .actions { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; margin-top: 16px; }
+      .cta { background: var(--accent); border-radius: 999px; color: var(--on-accent); font-weight: 700; padding: 10px 20px; text-decoration: none; }
       .soon { color: var(--muted); font-weight: 600; }
-      .small { font-size: 14px; }
-      #plot-armor .tagline, #plot-armor .small a { color: var(--plot-armor); }
-      #no-sale .tagline, #no-sale .small a { color: var(--no-sale); }
-      #plainlink .tagline, #plainlink .small a { color: var(--plainlink); }
-      #stand-in .tagline, #stand-in .small a { color: var(--stand-in); }
-      #same-size .tagline, #same-size .small a { color: var(--same-size); }
-      #pen-name .tagline, #pen-name .small a { color: var(--pen-name); }
-      #plot-armor .why { border-color: var(--plot-armor); }
-      #no-sale .why { border-color: var(--no-sale); }
-      #plainlink .why { border-color: var(--plainlink); }
-      #stand-in .why { border-color: var(--stand-in); }
-      #same-size .why { border-color: var(--same-size); }
-      #pen-name .why { border-color: var(--pen-name); }
-      #plot-armor .cta { background: #1d2a44; }
-      footer { color: var(--muted); font-size: 14px; margin-top: 40px; text-align: center; }
+      .small { display: flex; font-size: 14px; gap: 16px; }
+      .small a { color: var(--accent); padding: 4px 0; }
+      a:focus-visible, video:focus-visible, .play:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      footer { color: var(--muted); font-size: 14px; margin-top: 48px; text-align: center; }
       footer a { color: inherit; }
     </style>
   </head>
@@ -132,87 +134,187 @@
     <header>
       <h1>Nick’s picks</h1>
       <p class="line">The web, minus the catch.</p>
-      <p class="lead">I made these six Chrome extensions for myself, and I run all of them every day. Each one takes one catch out of the web. They’re free, none needs an account, and nothing leaves your browser. Add the ones you want, and switch any of them off in its settings.</p>
-      <ul class="picks" aria-label="Jump to an extension">
-        <li><a href="#plot-armor"><img src="family/plot-armor.png" alt="">Plot Armor</a></li>
-        <li><a href="#no-sale"><img src="family/no-sale.png" alt="">No Sale</a></li>
-        <li><a href="#plainlink"><img src="family/plainlink.png" alt="">Plainlink</a></li>
-        <li><a href="#stand-in"><img src="family/stand-in.png" alt="">Stand-In</a></li>
-        <li><a href="#same-size"><img src="family/same-size.png" alt="">Same Size</a></li>
-        <li><a href="#pen-name"><img src="family/pen-name.png" alt="">Pen Name</a></li>
+      <p class="lead">Free Chrome extensions by Nick Harder. Each takes one catch out of the web. No account, and nothing about you leaves your browser.</p>
+      <nav aria-label="Extensions">
+      <ul class="picks">
+        <li><a href="#plot-armor"><img src="family/plot-armor.png" alt="" width="24" height="24">Plot Armor</a></li>
+        <li><a href="#no-sale"><img src="family/no-sale.png" alt="" width="24" height="24">No Sale</a></li>
+        <li><a href="#same-size"><img src="family/same-size.png" alt="" width="24" height="24">Same Size</a></li>
+        <li><a href="#your-price"><img src="family/your-price.png" alt="" width="24" height="24">Your Price</a></li>
+        <li><a href="#not-yours"><img src="family/not-yours.png" alt="" width="24" height="24">Not Yours</a></li>
+        <li><a href="#guest-pass"><img src="family/guest-pass.png" alt="" width="24" height="24">Guest Pass</a></li>
+        <li><a href="#plainlink"><img src="family/plainlink.png" alt="" width="24" height="24">Plainlink</a></li>
+        <li><a href="#checkout-snitch"><img src="family/checkout-snitch.png" alt="" width="24" height="24">Checkout Snitch</a></li>
+        <li><a href="#not-sent-yet"><img src="family/not-sent-yet.png" alt="" width="24" height="24">Not Sent Yet</a></li>
+        <li><a href="#opt-out-receipts"><img src="family/opt-out-receipts.png" alt="" width="24" height="24">Opt-Out Receipts</a></li>
+        <li><a href="#stand-in"><img src="family/stand-in.png" alt="" width="24" height="24">Stand-In</a></li>
+        <li><a href="#pen-name"><img src="family/pen-name.png" alt="" width="24" height="24">Pen Name</a></li>
       </ul>
+      </nav>
     </header>
-    <main class="family">
-      <article id="plot-armor">
-        <div class="name"><img src="family/plot-armor.png" alt=""><h2>Plot Armor</h2></div>
-        <p class="tagline">Stay online. Stay unspoiled.</p>
-        <p class="what">Blurs spoilers for the shows and films you choose, before you read them.</p>
-        <p class="why">How I use it: I’m always a few episodes behind, so it keeps my feeds safe until I catch up.</p>
-        <video src="family/plot-armor.mp4#t=1.5" controls muted playsinline preload="metadata"></video>
-        <div class="actions">
-          <a class="cta" href="https://chromewebstore.google.com/detail/plot-armor/lgadnhmifdlafjompobnbaoogfjcjnej">Add to Chrome. It’s free.</a>
-          <span class="small"><a href="https://nickharder.github.io/plot-armor-site/privacy.html">Privacy</a> · <a href="https://nickharder.github.io/plot-armor-site/support.html#plot-armor">Report a problem</a></span>
+    <main>
+      <section>
+        <h2>Shows and films</h2>
+        <div class="cards">
+        <article id="plot-armor">
+          <div class="name"><img src="family/plot-armor.png" alt="" width="48" height="48" loading="lazy"><h3>Plot Armor</h3></div>
+          <p class="tagline">Stay online. Stay unspoiled.</p>
+          <p class="what">Blurs spoilers for the shows and films you choose, before you read them. <span class="where">On any site.</span></p>
+          <div class="media"><video src="family/plot-armor.mp4" poster="family/plot-armor.webp" aria-label="Plot Armor in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <a class="cta" href="https://chromewebstore.google.com/detail/plot-armor/lgadnhmifdlafjompobnbaoogfjcjnej" aria-label="Add to Chrome. It’s free. Plot Armor">Add to Chrome. It’s free.</a>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/privacy.html" aria-label="Plot Armor privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#plot-armor" aria-label="Report a problem with Plot Armor">Report a problem</a></span>
+          </div>
+        </article>
         </div>
-      </article>
-      <article id="no-sale">
-        <div class="name"><img src="family/no-sale.png" alt=""><h2>No Sale</h2></div>
-        <p class="tagline">Judge the price, not the discount.</p>
-        <p class="what">Hides “was” prices and % off on Amazon, Walmart, Target, Best Buy, eBay and Etsy.</p>
-        <p class="why">How I use it: I shop by the price on the tag, not by how big the red number is.</p>
-        <video src="family/no-sale.mp4#t=1.5" controls muted playsinline preload="metadata"></video>
-        <div class="actions">
-          <span class="soon">Coming soon to Chrome</span>
-          <span class="small"><a href="https://nickharder.github.io/plot-armor-site/no-sale/privacy.html">Privacy</a> · <a href="https://nickharder.github.io/plot-armor-site/support.html#no-sale">Report a problem</a></span>
+      </section>
+      <section>
+        <h2>Shopping</h2>
+        <div class="cards">
+        <article id="no-sale">
+          <div class="name"><img src="family/no-sale.png" alt="" width="48" height="48" loading="lazy"><h3>No Sale</h3></div>
+          <p class="tagline">Judge the price, not the discount.</p>
+          <p class="what">Hides “was” prices and % off, so you see only what it costs. <span class="where">On Amazon, Walmart, Target, Best Buy, eBay and Etsy.</span></p>
+          <div class="media"><video src="family/no-sale.mp4" poster="family/no-sale.webp" aria-label="No Sale in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/no-sale/privacy.html" aria-label="No Sale privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#no-sale" aria-label="Report a problem with No Sale">Report a problem</a></span>
+          </div>
+        </article>
+        <article id="same-size">
+          <div class="name"><img src="family/same-size.png" alt="" width="48" height="48" loading="lazy"><h3>Same Size</h3></div>
+          <p class="tagline">Same price. Less inside. Now you’ll know.</p>
+          <p class="what">Remembers package sizes and tells you when one shrank. <span class="where">On Amazon, Walmart and Target.</span></p>
+          <div class="media"><div class="sample">
+            <span class="product">Honey Oat Cereal, Family Size</span>
+            <span class="flag">9% smaller than when you last saw it. 18 oz on Mar 3, 16.3 oz now. Unit price: 27.7¢/oz then, 30.6¢/oz now.</span>
+          </div></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/same-size/privacy.html" aria-label="Same Size privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#same-size" aria-label="Report a problem with Same Size">Report a problem</a></span>
+          </div>
+        </article>
+        <article id="your-price">
+          <div class="name"><img src="family/your-price.png" alt="" width="48" height="48" loading="lazy"><h3>Your Price</h3></div>
+          <p class="tagline">See when a price is about you.</p>
+          <p class="what">Moves the “set using your personal data” notice out of the small print and next to the price. <span class="where">On any site that shows the notice.</span></p>
+          <div class="media"><video src="family/your-price.mp4" poster="family/your-price.webp" aria-label="Your Price in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/your-price/privacy.html" aria-label="Your Price privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#your-price" aria-label="Report a problem with Your Price">Report a problem</a></span>
+          </div>
+        </article>
+        <article id="not-yours">
+          <div class="name"><img src="family/not-yours.png" alt="" width="48" height="48" loading="lazy"><h3>Not Yours</h3></div>
+          <p class="tagline">Know what Buy means.</p>
+          <p class="what">Says so under the Buy button when you’re buying a license, not a copy. <span class="where">On Kindle, Steam, PlayStation, Xbox and other digital stores.</span></p>
+          <div class="media"><video src="family/not-yours.mp4" poster="family/not-yours.webp" aria-label="Not Yours in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/not-yours/privacy.html" aria-label="Not Yours privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#not-yours" aria-label="Report a problem with Not Yours">Report a problem</a></span>
+          </div>
+        </article>
+        <article id="guest-pass">
+          <div class="name"><img src="family/guest-pass.png" alt="" width="48" height="48" loading="lazy"><h3>Guest Pass</h3></div>
+          <p class="tagline">Skip the account. Or see what it takes.</p>
+          <p class="what">Finds the guest option on sign-in walls and shows what each “Sign in with” button shares. <span class="where">On any site that asks you to sign in.</span></p>
+          <div class="media"><video src="family/guest-pass.mp4" poster="family/guest-pass.webp" aria-label="Guest Pass in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/guest-pass/privacy.html" aria-label="Guest Pass privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#guest-pass" aria-label="Report a problem with Guest Pass">Report a problem</a></span>
+          </div>
+        </article>
         </div>
-      </article>
-      <article id="plainlink">
-        <div class="name"><img src="family/plainlink.png" alt=""><h2>Plainlink</h2></div>
-        <p class="tagline">Open the link. Leave the tracker.</p>
-        <p class="what">Removes tracking from every link before it loads.</p>
-        <p class="why">How I use it: every link I open or share goes out clean, without me thinking about it.</p>
-        <video src="family/plainlink.mp4#t=1.5" controls muted playsinline preload="metadata"></video>
-        <div class="actions">
-          <span class="soon">Coming soon to Chrome</span>
-          <span class="small"><a href="https://nickharder.github.io/plot-armor-site/plainlink/privacy.html">Privacy</a> · <a href="https://nickharder.github.io/plot-armor-site/support.html#plainlink">Report a problem</a></span>
+      </section>
+      <section>
+        <h2>Tracking</h2>
+        <div class="cards">
+        <article id="plainlink">
+          <div class="name"><img src="family/plainlink.png" alt="" width="48" height="48" loading="lazy"><h3>Plainlink</h3></div>
+          <p class="tagline">Open the link. Leave the tracker.</p>
+          <p class="what">Removes tracking from links before they load. <span class="where">On any site.</span></p>
+          <div class="media"><video src="family/plainlink.mp4" poster="family/plainlink.webp" aria-label="Plainlink in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/plainlink/privacy.html" aria-label="Plainlink privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#plainlink" aria-label="Report a problem with Plainlink">Report a problem</a></span>
+          </div>
+        </article>
+        <article id="checkout-snitch">
+          <div class="name"><img src="family/checkout-snitch.png" alt="" width="48" height="48" loading="lazy"><h3>Checkout Snitch</h3></div>
+          <p class="tagline">Your receipt is nobody else’s business.</p>
+          <p class="what">Shows what your checkout tells ad networks like Meta, TikTok and Google, and stops it. <span class="where">On any shop.</span></p>
+          <div class="media"><video src="family/checkout-snitch.mp4" poster="family/checkout-snitch.webp" aria-label="Checkout Snitch in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/checkout-snitch/privacy.html" aria-label="Checkout Snitch privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#checkout-snitch" aria-label="Report a problem with Checkout Snitch">Report a problem</a></span>
+          </div>
+        </article>
+        <article id="not-sent-yet">
+          <div class="name"><img src="family/not-sent-yet.png" alt="" width="48" height="48" loading="lazy"><h3>Not Sent Yet</h3></div>
+          <p class="tagline">Type freely. Send when you mean it.</p>
+          <p class="what">Keeps what you type in forms from trackers until you press Submit. <span class="where">On any site.</span></p>
+          <div class="media"><video src="family/not-sent-yet.mp4" poster="family/not-sent-yet.webp" aria-label="Not Sent Yet in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/not-sent-yet/privacy.html" aria-label="Not Sent Yet privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#not-sent-yet" aria-label="Report a problem with Not Sent Yet">Report a problem</a></span>
+          </div>
+        </article>
+        <article id="opt-out-receipts">
+          <div class="name"><img src="family/opt-out-receipts.png" alt="" width="48" height="48" loading="lazy"><h3>Opt-Out Receipts</h3></div>
+          <p class="tagline">Opt out. Get the receipt.</p>
+          <p class="what">Tells every site not to sell or share your data, and shows which ones didn’t record it. <span class="where">On any site.</span></p>
+          <div class="media"><video src="family/opt-out-receipts.mp4" poster="family/opt-out-receipts.webp" aria-label="Opt-Out Receipts in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/opt-out-receipts/privacy.html" aria-label="Opt-Out Receipts privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#opt-out-receipts" aria-label="Report a problem with Opt-Out Receipts">Report a problem</a></span>
+          </div>
+        </article>
         </div>
-      </article>
-      <article id="stand-in">
-        <div class="name"><img src="family/stand-in.png" alt=""><h2>Stand-In</h2></div>
-        <p class="tagline">The question stays. You don’t.</p>
-        <p class="what">Swaps your name, age and contact details for stand-ins before a chatbot sees them.</p>
-        <p class="why">How I use it: I ask AI chatbots real questions about my life without handing over who I am.</p>
-        <video src="family/stand-in.mp4#t=1.5" controls muted playsinline preload="metadata"></video>
-        <div class="actions">
-          <span class="soon">Coming soon to Chrome</span>
-          <span class="small"><a href="https://nickharder.github.io/plot-armor-site/stand-in/privacy.html">Privacy</a> · <a href="https://nickharder.github.io/plot-armor-site/support.html#stand-in">Report a problem</a></span>
+      </section>
+      <section>
+        <h2>What you write</h2>
+        <div class="cards">
+        <article id="stand-in">
+          <div class="name"><img src="family/stand-in.png" alt="" width="48" height="48" loading="lazy"><h3>Stand-In</h3></div>
+          <p class="tagline">The question stays. You don’t.</p>
+          <p class="what">Swaps your name, age and contact details for stand-ins before a chatbot sees them. <span class="where">On ChatGPT, Claude, Gemini, Copilot and Perplexity.</span></p>
+          <div class="media"><video src="family/stand-in.mp4" poster="family/stand-in.webp" aria-label="Stand-In in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/stand-in/privacy.html" aria-label="Stand-In privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#stand-in" aria-label="Report a problem with Stand-In">Report a problem</a></span>
+          </div>
+        </article>
+        <article id="pen-name">
+          <div class="name"><img src="family/pen-name.png" alt="" width="48" height="48" loading="lazy"><h3>Pen Name</h3></div>
+          <p class="tagline">Say it. Don’t sign it.</p>
+          <p class="what">Points out the writing habits that could give you away in an anonymous post, and fixes them. <span class="where">On any site, when you ask.</span></p>
+          <div class="media"><video src="family/pen-name.mp4" poster="family/pen-name.webp" aria-label="Pen Name in 15 seconds" width="1280" height="720" controls muted playsinline preload="none"></video></div>
+          <div class="actions">
+            <span class="soon">Coming soon to Chrome</span>
+            <span class="small"><a href="https://nickharder.github.io/plot-armor-site/pen-name/privacy.html" aria-label="Pen Name privacy">Privacy</a> <a href="https://nickharder.github.io/plot-armor-site/support.html#pen-name" aria-label="Report a problem with Pen Name">Report a problem</a></span>
+          </div>
+        </article>
         </div>
-      </article>
-      <article id="same-size">
-        <div class="name"><img src="family/same-size.png" alt=""><h2>Same Size</h2></div>
-        <p class="tagline">Same price. Less inside. Now you’ll know.</p>
-        <p class="what">Remembers package sizes on Amazon, Walmart and Target and tells you when one shrank.</p>
-        <p class="why">How I use it: it catches the cereal box that quietly lost two ounces since my last order.</p>
-        <div class="sample" role="img" aria-label="Example: Same Size flags a cereal box that went from 18 oz to 16.3 oz">
-          <span class="product">Honey Oat Cereal, Family Size</span>
-          <span class="flag">9% smaller than when you last saw it. 18 oz on Mar 3, 16.3 oz now. Unit price: 27.7¢/oz then, 30.6¢/oz now.</span>
-        </div>
-        <div class="actions">
-          <span class="soon">Coming soon to Chrome</span>
-          <span class="small"><a href="https://nickharder.github.io/plot-armor-site/support.html#same-size">Report a problem</a></span>
-        </div>
-      </article>
-      <article id="pen-name">
-        <div class="name"><img src="family/pen-name.png" alt=""><h2>Pen Name</h2></div>
-        <p class="tagline">Say it. Don’t sign it.</p>
-        <p class="what">Points out the writing habits that could give you away in an anonymous post, and fixes them.</p>
-        <p class="why">How I use it: before I post under a throwaway name, it strips out the phrases that sound like me.</p>
-        <video src="family/pen-name.mp4#t=1.5" controls muted playsinline preload="metadata"></video>
-        <div class="actions">
-          <span class="soon">Coming soon to Chrome</span>
-          <span class="small"><a href="https://nickharder.github.io/plot-armor-site/pen-name/privacy.html">Privacy</a> · <a href="https://nickharder.github.io/plot-armor-site/support.html#pen-name">Report a problem</a></span>
-        </div>
-      </article>
+      </section>
     </main>
-    <footer>Every extension by Nick Harder is free and keeps everything in your browser. <a href="https://nickharder.github.io/plot-armor-site/support.html">Report a problem</a></footer>
+    <footer>Every extension is by Nick Harder and free. <a href="https://nickharder.github.io/plot-armor-site/support.html">Report a problem</a></footer>
+    <script>
+      // Shows each video's picture without the player over it. Without this script the player shows.
+      for (const video of document.querySelectorAll("video")) {
+        const play = document.createElement("button");
+        play.className = "play";
+        play.type = "button";
+        play.innerHTML = '<span aria-hidden="true">▶</span> Play';
+        play.setAttribute("aria-label", `Play ${video.getAttribute("aria-label")}`);
+        play.addEventListener("click", () => {
+          video.controls = true;
+          play.remove();
+          video.focus();
+          video.play();
+        });
+        video.controls = false;
+        video.after(play);
+      }
+    </script>
   </body>
 </html>

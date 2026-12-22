@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- Written by tools/build.mjs from extensions.json and tools/page.html. Edit those, not this. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nick’s picks: Chrome extensions by Nick Harder</title>
+    <meta name="description" content="Free Chrome extensions by Nick Harder that each take one catch out of the web. No account, and nothing about you leaves your browser.">
+    <meta property="og:title" content="Nick’s picks: the web, minus the catch.">
+    <meta property="og:description" content="Free Chrome extensions by Nick Harder. No account, and nothing about you leaves your browser.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="family/plot-armor.png">
+    <style>
+      :root {
+        --paper: #f5f1e8;
+        --card: #ffffff;
+        --text: #1f2430;
+        --muted: #666a76;
+        --line: #e4ded1;
+        --accent: #1d2a44;
+        --on-accent: #ffffff;
+        color-scheme: light dark;
+      }
+      {{accentsLight}}
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #141a28;
+          --card: #1c2333;
+          --text: #f5f1e8;
+          --muted: #a9adb8;
+          --line: #2e384d;
+          --accent: #e6a54a;
+          --on-accent: #141a28;
+        }
+        {{accentsDark}}
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--paper); scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        color: var(--text);
+        font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+        margin: 0 auto;
+        max-width: 1000px;
+        padding: 48px 20px 56px;
+      }
+      header { text-align: center; }
+      h1 { font-size: 44px; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+      .line { font-size: 22px; font-weight: 600; margin: 8px 0 0; }
+      .lead { color: var(--muted); margin: 12px auto 0; max-width: 560px; }
+      .picks { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; list-style: none; margin: 24px 0 0; padding: 0; }
+      .picks a {
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--text);
+        display: flex;
+        font-weight: 600;
+        gap: 8px;
+        min-height: 40px;
+        padding: 6px 14px 6px 8px;
+        text-decoration: none;
+      }
+      .picks a:hover { border-color: var(--muted); }
+      h2 { font-size: 24px; margin: 48px 0 16px; }
+      .cards { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      @media (max-width: 720px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+      article {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        padding: 22px;
+        scroll-margin-top: 16px;
+      }
+      article:target { border-color: var(--accent); }
+      /* A card alone in its row fills it, with its video beside the words. */
+      @media (min-width: 721px) {
+        article:last-child:nth-child(odd) {
+          column-gap: 28px;
+          display: grid;
+          grid-column: 1 / -1;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: auto auto 1fr auto;
+        }
+        article:last-child:nth-child(odd) .media { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+      }
+      .name { align-items: center; display: flex; gap: 12px; }
+      h3 { font-size: 22px; margin: 0; }
+      .tagline { color: var(--accent); font-size: 19px; font-weight: 700; line-height: 1.35; margin: 14px 0 4px; }
+      .what { margin: 0 0 16px; }
+      .where { color: var(--muted); }
+      .media { margin-top: auto; position: relative; }
+      video, .sample { aspect-ratio: 16 / 9; border-radius: 12px; height: auto; width: 100%; }
+      video { background: #f5f1e8; border: 1px solid var(--line); display: block; }
+      .play {
+        background: var(--accent);
+        border: 0;
+        border-radius: 999px;
+        bottom: 12px;
+        color: var(--on-accent);
+        cursor: pointer;
+        font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+        min-height: 40px;
+        padding: 0 16px;
+        position: absolute;
+        right: 12px;
+      }
+      .sample {
+        align-items: center;
+        background: var(--paper);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+        padding: 16px;
+        text-align: center;
+      }
+      .product { font-weight: 700; }
+      .flag { background: var(--card); border: 2px solid var(--accent); border-radius: 10px; font-size: 14px; max-width: 360px; padding: 8px 12px; }
+      .actions { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; margin-top: 16px; }
+      .cta { background: var(--accent); border-radius: 999px; color: var(--on-accent); font-weight: 700; padding: 10px 20px; text-decoration: none; }
+      .soon { color: var(--muted); font-weight: 600; }
+      .small { display: flex; font-size: 14px; gap: 16px; }
+      .small a { color: var(--accent); padding: 4px 0; }
+      a:focus-visible, video:focus-visible, .play:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      footer { color: var(--muted); font-size: 14px; margin-top: 48px; text-align: center; }
+      footer a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Nick’s picks</h1>
+      <p class="line">The web, minus the catch.</p>
+      <p class="lead">Free Chrome extensions by Nick Harder. Each takes one catch out of the web. No account, and nothing about you leaves your browser.</p>
+      <nav aria-label="Extensions">
+      <ul class="picks">
+{{picks}}
+      </ul>
+      </nav>
+    </header>
+    <main>
+{{groups}}
+    </main>
+    <footer>Every extension is by Nick Harder and free. <a href="https://nickharder.github.io/plot-armor-site/support.html">Report a problem</a></footer>
+    <script>
+      // Shows each video's picture without the player over it. Without this script the player shows.
+      for (const video of document.querySelectorAll("video")) {
+        const play = document.createElement("button");
+        play.className = "play";
+        play.type = "button";
+        play.innerHTML = '<span aria-hidden="true">▶</span> Play';
+        play.setAttribute("aria-label", `Play ${video.getAttribute("aria-label")}`);
+        play.addEventListener("click", () => {
+          video.controls = true;
+          play.remove();
+          video.focus();
+          video.play();
+        });
+        video.controls = false;
+        video.after(play);
+      }
+    </script>
+  </body>
+</html>
