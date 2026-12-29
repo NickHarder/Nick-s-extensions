@@ -3,9 +3,12 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
+import { validateCatalog } from "./validate-catalog.mjs";
+
 const root = fileURLToPath(new URL("../", import.meta.url));
 const SUPPORT_SITE = "https://nickharder.github.io/plot-armor-site/";
 const { groups } = JSON.parse(readFileSync(`${root}extensions.json`, "utf8"));
+validateCatalog({ groups });
 const all = groups.flatMap((group) => group.extensions);
 const missing = [];
 
@@ -25,7 +28,7 @@ function picture(ext) {
 function card(ext) {
   const name = escapeHtml(ext.name);
   const install = ext.store
-    ? `<a class="cta" href="${escapeHtml(ext.store)}" aria-label="Add to Chrome. It’s free. ${name}">Add to Chrome. It’s free.</a>`
+    ? `<a class="cta" href="${escapeHtml(ext.store)}" rel="noopener noreferrer" aria-label="Add to Chrome. It’s free. ${name}">Add to Chrome. It’s free.</a>`
     : `<span class="soon">Coming soon to Chrome</span>`;
   return `        <article id="${ext.id}">
           <div class="name"><img src="${media(`${ext.id}.png`)}" alt="" width="48" height="48" loading="lazy"><h3>${name}</h3></div>
