@@ -81,6 +81,12 @@
           "tagline": "Opt out. Get the receipt.",
           "what": "Tells every site not to sell or share your data, and shows which ones didn’t record it.",
           "where": "On any site."
+        },
+        {
+          "id": "settings-map", "name": "Settings Map", "light": "#5f3a2b", "dark": "#eec3a2",
+          "tagline": "They buried the switch. Here’s the map.",
+          "what": "Marks the private choice beside the switches on settings pages, and lists where the buried ones are.",
+          "where": "On Facebook, Instagram, TikTok, Google and Amazon."
         }
       ]
     },
